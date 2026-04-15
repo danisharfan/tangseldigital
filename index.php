@@ -43,6 +43,7 @@ if ($_SERVER["REQUEST_METHOD"]== "POST") {
             <th>No</th>
             <th>Nama Pelapor</th>
             <th>Isi Laporan</th>
+            <th>Aksi</th>
         </tr>
         <?php
         $no = 1;
@@ -52,6 +53,9 @@ if ($_SERVER["REQUEST_METHOD"]== "POST") {
             <td><?php echo $no++; ?></td>
             <td><?php echo $row['nama']; ?></td>
             <td><?php echo $row['laporan']; ?></td>
+            <td><a href="hapus.php?id=<?php echo $row['id']; ?>" 
+            onclick="return confirm('Apakah Anda yakin ingin menghapus laporan ini?')">Hapus</a>
+        </td>
         </tr>
         <?php } ?>
     </table>
