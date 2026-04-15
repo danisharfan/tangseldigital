@@ -1,10 +1,17 @@
  <?php
-    //cek apakah tombol kirim sudah ditekan
-    if ($_SERVER["REQUEST_METHOD"]== "POST") {
+include 'koneksi.php'; //mengambil kabel koneksi
+
+if ($_SERVER["REQUEST_METHOD"]== "POST") {
         $nama = $_POST["nama"];
         $laporan = $_POST["laporan"];
-        
-        echo"<div style='color: green;'><b>Sukses!</b> Laporan Dari <b>$nama</b> telah diterima: <i>$laporan</i></div><hr>";
+
+        $query = "INSERT INTO pengaduan (nama, laporan) VALUES ('$nama', '$laporan')";
+
+        if(mysqli_query($conn, $query)) {
+            echo"<div style='color: green;'><b>Sukses!</b> Laporan berhasil disimpan ke database </div><hr>";
+        } else {
+            echo "Error:" .mysqli_error($conn);
+        }
 }
 ?>
 <!DOCTYPE html>
